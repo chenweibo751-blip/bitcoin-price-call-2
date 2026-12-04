@@ -59,6 +59,8 @@ def main() -> int:
     with open(path, "r", encoding="utf-8", newline="") as handle:
         if handle.read() != text:
             raise SystemExit("written entry does not round-trip byte-exactly")
+    if os.path.getsize(path) != len(text.encode("utf-8")):
+        raise SystemExit("written entry has the wrong byte size")
     print(f"wrote {len(text)} characters to {path}")
     return 0
 
